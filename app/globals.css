@@ -275,66 +275,6 @@ svg {
   letter-spacing: -0.035em;
 }
 
-.media-frame {
-  margin: 0;
-  color: var(--text-secondary);
-}
-
-.media-frame__content {
-  position: relative;
-  overflow: hidden;
-  background: var(--project-surface);
-}
-
-.media-frame--landscape .media-frame__content {
-  aspect-ratio: 4 / 3;
-}
-
-.media-frame--cinematic .media-frame__content {
-  aspect-ratio: 16 / 9;
-}
-
-.media-frame--portrait .media-frame__content {
-  aspect-ratio: 3 / 4;
-}
-
-.media-frame--square .media-frame__content {
-  aspect-ratio: 1;
-}
-
-.media-frame__caption {
-  max-width: var(--copy-max);
-  margin-top: var(--space-2);
-  font-size: var(--text-sm);
-}
-
-.project-metadata {
-  display: grid;
-  margin: 0;
-  border-top: 1px solid var(--border);
-}
-
-.project-metadata__item {
-  display: grid;
-  grid-template-columns: minmax(7rem, 0.35fr) 1fr;
-  gap: var(--space-3);
-  padding-block: var(--space-2);
-  border-bottom: 1px solid var(--border);
-}
-
-.project-metadata dt {
-  color: var(--text-muted);
-  font-family: var(--font-metadata);
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-metadata);
-  text-transform: uppercase;
-}
-
-.project-metadata dd {
-  margin: 0;
-  color: var(--text-primary);
-}
-
 .primary-link,
 .foundation-text-link,
 .external-link {
@@ -678,11 +618,6 @@ svg {
 }
 
 @media (max-width: 48rem) {
-  .project-metadata__item {
-    grid-template-columns: 1fr;
-    gap: var(--space-1);
-  }
-
   .primary-link,
   .foundation-text-link,
   .external-link {

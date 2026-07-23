@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ArtworkImage } from "@/components/home/artwork-image";
@@ -14,12 +13,15 @@ import {
   software,
   workArchiveContent,
 } from "@/content";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: { absolute: "About Arman Shaikh — 3D Artist & Generalist" },
+export const metadata = createPageMetadata({
+  title: "About Arman Shaikh — 3D Artist & Generalist",
   description: artistProfile.biography[1],
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+  image: artistProfile.portrait.src,
+  imageAlt: artistProfile.portrait.alt,
+});
 
 export default function AboutPage() {
   return (

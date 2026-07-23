@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useRef, useState } from "react";
 import { contactContent, contactDetails, contactPageContent } from "@/content";
 
 type FormStatus =
@@ -14,7 +14,29 @@ type FieldErrors = Partial<
   Record<"name" | "email" | "projectType" | "details", string>
 >;
 
-const endpoint = process.env.NEXT_PUBLIC_CONTACT_FORM_ENDPOINT?.trim();
+function getContactEndpoint() {
+  const configuredEndpoint =
+    process.env.NEXT_PUBLIC_CONTACT_FORM_ENDPOINT?.trim();
+
+  if (!configuredEndpoint) {
+    return undefined;
+  }
+
+  try {
+    const url = new URL(configuredEndpoint);
+    const isLocalDevelopment =
+      url.protocol === "http:" &&
+      (url.hostname === "localhost" || url.hostname === "127.0.0.1");
+
+    return url.protocol === "https:" || isLocalDevelopment
+      ? url.toString()
+      : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+const endpoint = getContactEndpoint();
 
 function validate(data: FormData): FieldErrors {
   const errors: FieldErrors = {};
@@ -40,9 +62,15 @@ function validate(data: FormData): FieldErrors {
 export function ContactForm() {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errors, setErrors] = useState<FieldErrors>({});
+  const submittingRef = useRef(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    if (submittingRef.current) {
+      return;
+    }
+
     const form = event.currentTarget;
     const data = new FormData(form);
 
@@ -59,9 +87,11 @@ export function ContactForm() {
       return;
     }
 
+    submittingRef.current = true;
     setStatus("submitting");
 
     if (!endpoint) {
+      submittingRef.current = false;
       setStatus("failure");
       return;
     }
@@ -82,6 +112,8 @@ export function ContactForm() {
       setStatus("success");
     } catch {
       setStatus("failure");
+    } finally {
+      submittingRef.current = false;
     }
   }
 
@@ -100,6 +132,7 @@ export function ContactForm() {
 
   return (
     <form
+      aria-busy={status === "submitting"}
       className="phase-contact-form"
       noValidate
       onSubmit={handleSubmit}

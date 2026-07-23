@@ -9,6 +9,7 @@ import {
   projectPageContent,
   stillProjects,
 } from "@/content";
+import { createPageMetadata } from "@/lib/metadata";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -38,17 +39,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = stillProject?.description ?? motionCategory!.description;
   const image = stillProject?.cover.src;
 
-  return {
-    title: { absolute: title },
+  return createPageMetadata({
+    title,
     description,
-    alternates: { canonical: `/work/${slug}` },
-    openGraph: {
-      title,
-      description,
-      type: "website",
-      ...(image ? { images: [{ url: image }] } : {}),
-    },
-  };
+    path: `/work/${slug}`,
+    image,
+    imageAlt: stillProject?.cover.alt,
+  });
 }
 
 export default async function WorkDetailPage({ params }: Props) {

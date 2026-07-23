@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ArtworkImage } from "@/components/home/artwork-image";
@@ -10,12 +9,13 @@ import {
   software,
   stillProjects,
 } from "@/content";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: { absolute: "3D Production Process — Arman Shaikh" },
+export const metadata = createPageMetadata({
+  title: "3D Production Process — Arman Shaikh",
   description: processContent.introduction,
-  alternates: { canonical: "/process" },
-};
+  path: "/process",
+});
 
 export default function ProcessPage() {
   return (

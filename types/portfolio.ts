@@ -110,11 +110,6 @@ export type ContactDetails = {
   artstation: string;
 };
 
-export type ProjectMetadataItem = {
-  label: string;
-  value: string;
-};
-
 export type ProcessStage = {
   index: string;
   title: string;

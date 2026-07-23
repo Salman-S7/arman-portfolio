@@ -174,7 +174,7 @@ export function SiteHeader() {
                 className={styles.navLink}
                 href={item.href}
                 key={item.label}
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 target="_blank"
               >
                 {item.label}
@@ -257,7 +257,7 @@ export function SiteHeader() {
           <div className={styles.mobileActions}>
             <a
               href={artistProfile.artstation}
-              rel="noreferrer"
+              rel="noopener noreferrer"
               target="_blank"
             >
               ArtStation

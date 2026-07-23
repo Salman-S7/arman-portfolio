@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
 import { WorkArchive } from "@/components/work/work-archive";
 import { SectionContainer, SectionLabel } from "@/components/ui";
 import { workArchiveContent } from "@/content";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: { absolute: "Selected Work — Arman Shaikh" },
+export const metadata = createPageMetadata({
+  title: "Selected Work — Arman Shaikh",
   description: workArchiveContent.introduction,
-  alternates: { canonical: "/work" },
-};
+  path: "/work",
+});
 
 export default function WorkPage() {
   return (

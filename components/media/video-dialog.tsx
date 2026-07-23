@@ -145,7 +145,7 @@ export function VideoDialog({
           setIsOpen(true);
         }}
         ref={triggerRef}
-        rel="noreferrer"
+        rel="noopener noreferrer"
         target="_blank"
       >
         <YouTubeThumbnail sizes={sizes} title={title} youtubeId={youtubeId} />

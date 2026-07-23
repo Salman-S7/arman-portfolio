@@ -42,7 +42,7 @@ export function SiteFooter() {
             <a href={`mailto:${artistProfile.email}`}>Email</a>
             <a
               href={artistProfile.artstation}
-              rel="noreferrer"
+              rel="noopener noreferrer"
               target="_blank"
             >
               ArtStation

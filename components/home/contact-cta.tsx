@@ -52,7 +52,7 @@ export function ContactCta() {
             </a>
             <a
               href={artistProfile.artstation}
-              rel="noreferrer"
+              rel="noopener noreferrer"
               target="_blank"
             >
               {contact.actions.artstation}

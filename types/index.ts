@@ -10,7 +10,6 @@ export type {
   MotionVideo,
   NavigationItem,
   ProjectAccent,
-  ProjectMetadataItem,
   ProcessStage,
   StillProject,
   Viewpoint,

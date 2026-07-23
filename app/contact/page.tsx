@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { ExternalLink, SectionContainer, SectionLabel } from "@/components/ui";
 import { ContactForm } from "@/components/forms/contact-form";
 import {
@@ -6,12 +5,13 @@ import {
   contactDetails,
   contactPageContent,
 } from "@/content";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: { absolute: "Contact Arman Shaikh" },
+export const metadata = createPageMetadata({
+  title: "Contact Arman Shaikh",
   description: contactContent.introduction,
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

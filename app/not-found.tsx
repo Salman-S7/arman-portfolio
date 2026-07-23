@@ -3,11 +3,24 @@ import Link from "next/link";
 import { ArtworkImage } from "@/components/home/artwork-image";
 import { SectionContainer, SectionLabel } from "@/components/ui";
 import { notFoundContent } from "@/content";
+import { defaultSocialImage } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: { absolute: "Page Not Found — Arman Shaikh" },
   description: notFoundContent.description,
   robots: { index: false, follow: false },
+  openGraph: {
+    title: "Page Not Found — Arman Shaikh",
+    description: notFoundContent.description,
+    type: "website",
+    images: [defaultSocialImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Page Not Found — Arman Shaikh",
+    description: notFoundContent.description,
+    images: [defaultSocialImage],
+  },
 };
 
 export default function NotFound() {

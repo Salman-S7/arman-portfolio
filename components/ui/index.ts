@@ -1,8 +1,6 @@
 export { DisplayHeading } from "./display-heading";
 export { ExternalLink } from "./external-link";
-export { MediaFrame } from "./media-frame";
 export { PrimaryLink } from "./primary-link";
-export { ProjectMetadata } from "./project-metadata";
 export { SectionContainer } from "./section-container";
 export { SectionLabel } from "./section-label";
 export { TextLink } from "./text-link";

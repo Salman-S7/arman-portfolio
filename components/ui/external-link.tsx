@@ -15,7 +15,7 @@ export function ExternalLink({
     <a
       {...props}
       className={classNames("external-link", className)}
-      rel="noreferrer"
+      rel="noopener noreferrer"
       target="_blank"
     >
       <span>{children}</span>
