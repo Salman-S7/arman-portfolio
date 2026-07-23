@@ -47,6 +47,26 @@ export type ImageAsset = {
   objectPosition?: string;
 };
 
+export type GalleryImage = {
+  image: ImageAsset;
+  caption: string;
+  chapter?: string;
+};
+
+export type ComparisonConfig = {
+  before: ImageAsset;
+  after: ImageAsset;
+  beforeLabel: string;
+  afterLabel: string;
+  initialPosition?: number;
+};
+
+export type Viewpoint = {
+  id: string;
+  label: string;
+  image: ImageAsset;
+};
+
 export type StillProject = {
   kind: "still";
   slug: string;
@@ -94,3 +114,18 @@ export type ProjectMetadataItem = {
   label: string;
   value: string;
 };
+
+export type ProcessStage = {
+  index: string;
+  title: string;
+  description: string;
+  image: ImageAsset;
+};
+
+export type WorkFilter =
+  | "all"
+  | "product"
+  | "cgi"
+  | "architecture"
+  | "environment"
+  | "motion";

@@ -1,21 +1,180 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { email } from "../data";
-import { FilmModal } from "../components/film-modal";
+import { ArrowRight } from "lucide-react";
+import { ArtworkImage } from "@/components/home/artwork-image";
+import { VideoDialog } from "@/components/media";
+import { ProjectContactCta } from "@/components/work/project-structure";
+import { SectionContainer, SectionLabel } from "@/components/ui";
+import {
+  aboutPageContent,
+  artistProfile,
+  capabilityGroups,
+  experience,
+  homeContent,
+  software,
+  workArchiveContent,
+} from "@/content";
 
 export const metadata: Metadata = {
-  title: "About Arman Shaikh — 3D Artist",
-  description: "Learn about Arman Shaikh, a 3D artist based in Pune, creating digital worlds with depth and dimension since 2020.",
+  title: { absolute: "About Arman Shaikh — 3D Artist & Generalist" },
+  description: artistProfile.biography[1],
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {
   return (
-    <main className="about-page section-cream">
-      <header className="page-hero about-hero"><p className="eyebrow">ABOUT / ARMAN SHAIKH</p><h1 className="display">CREATING WHAT<br />THE CAMERA<br />CANNOT CAPTURE.</h1><div><p>Arman Shaikh is a 3D artist based in Pune, Maharashtra, creating digital worlds with depth and dimension since 2020.</p><p>His work exists between still imagery and motion—exploring how form, surface, light and atmosphere can transform an empty digital space into something that feels present.</p></div></header>
-      <section className="about-visual visual visual--2"><span className="visual-grid" /><span>AS</span><small>PUNE / INDIA<br />CREATING SINCE 2020</small></section>
-      <section className="about-statement"><p className="eyebrow">THE APPROACH</p><div><p className="lead">A blank scene contains no scale, no material, no atmosphere and no story.</p><p>The process is about building each of those elements carefully until the image begins to feel like a place, an object or a moment that could exist beyond the screen.</p></div></section>
-      <section className="profile-block"><div><span>NAME</span><strong>Arman Shaikh</strong></div><div><span>ROLE</span><strong>3D Artist</strong></div><div><span>BASED IN</span><strong>Pune, Maharashtra</strong></div><div><span>CREATING SINCE</span><strong>2020</strong></div></section>
-      <section className="about-close"><h2 className="display">THE WORK CONTINUES TO EVOLVE—ONE FRAME, ONE EXPERIMENT AND ONE DIGITAL WORLD AT A TIME.</h2><div className="button-row"><Link className="button button-dark" href="/work">Explore the Work ↗</Link><FilmModal /><a className="button button-outline-dark" href={`mailto:${email}`}>Start a Conversation ↗</a></div></section>
+    <main className="about-route">
+      <header className="about-route-hero">
+        <SectionContainer>
+          <SectionLabel>{aboutPageContent.label}</SectionLabel>
+          <h1>
+            {aboutPageContent.heading.map((line) => (
+              <span key={line}>{line}</span>
+            ))}
+          </h1>
+          <figure>
+            <ArtworkImage image={artistProfile.portrait} preload sizes="100vw" />
+          </figure>
+          <div className="about-route-identity">
+            <strong>{artistProfile.name}</strong>
+            <span>{artistProfile.title}</span>
+            <span>{artistProfile.location}</span>
+          </div>
+        </SectionContainer>
+      </header>
+
+      <section aria-labelledby="about-biography-heading" className="about-biography">
+        <SectionContainer className="about-biography-grid">
+          <h2 id="about-biography-heading">{aboutPageContent.biographyLabel}</h2>
+          <div>
+            {artistProfile.biography.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </SectionContainer>
+      </section>
+
+      <section aria-labelledby="about-facts-heading" className="about-facts">
+        <SectionContainer>
+          <h2 id="about-facts-heading">{aboutPageContent.factsLabel}</h2>
+          <dl>
+            {aboutPageContent.facts.map((fact) => (
+              <div key={fact.label}>
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </SectionContainer>
+      </section>
+
+      <section className="about-tools">
+        <SectionContainer className="about-tools-grid">
+          <div>
+            <h2>{aboutPageContent.softwareLabel}</h2>
+            <ol>
+              {software.map((tool, index) => (
+                <li key={tool}>
+                  <span>0{index + 1}</span>
+                  {tool}
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div>
+            <h2>{aboutPageContent.skillsLabel}</h2>
+            {capabilityGroups.map((group) => (
+              <article key={group.id}>
+                <h3>{group.title}</h3>
+                <ul>
+                  {group.capabilities.map((capability) => (
+                    <li key={capability}>{capability}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </SectionContainer>
+      </section>
+
+      <section aria-labelledby="about-journey-heading" className="about-journey">
+        <SectionContainer>
+          <SectionLabel>{aboutPageContent.journeyLabel}</SectionLabel>
+          <h2 id="about-journey-heading">
+            {aboutPageContent.journeyHeading.map((line) => (
+              <span key={line}>{line}</span>
+            ))}
+          </h2>
+          <ol>
+            {experience.map((entry, index) => (
+              <li
+                data-current={"isCurrent" in entry && entry.isCurrent}
+                key={entry.id}
+              >
+                <span>0{index + 1}</span>
+                <div>
+                  {"organization" in entry ? <p>{entry.organization}</p> : null}
+                  <h3>{entry.role}</h3>
+                  <time>{entry.period}</time>
+                </div>
+                <div>
+                  {entry.description.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </SectionContainer>
+      </section>
+
+      <section aria-labelledby="about-showreel-heading" className="about-showreel">
+        <SectionContainer>
+          <SectionLabel>{aboutPageContent.showreelLabel}</SectionLabel>
+          <h2 id="about-showreel-heading">
+            {aboutPageContent.showreelHeading.map((line) => (
+              <span key={line}>{line}</span>
+            ))}
+          </h2>
+          <VideoDialog
+            playLabel={homeContent.showreel.playLabel}
+            sizes="100vw"
+            title={homeContent.showreel.dialogTitle}
+            variant="featured"
+            youtubeId={artistProfile.showreelYoutubeId}
+          />
+        </SectionContainer>
+      </section>
+
+      <section aria-labelledby="about-selected-heading" className="about-selected">
+        <SectionContainer>
+          <SectionLabel>{aboutPageContent.selectedLabel}</SectionLabel>
+          <h2 id="about-selected-heading">
+            {aboutPageContent.selectedHeading.map((line) => (
+              <span key={line}>{line}</span>
+            ))}
+          </h2>
+          <div>
+            {aboutPageContent.selectedProjects.map((project) => (
+              <article key={project.slug}>
+                <Link href={`/work/${project.slug}`} prefetch={false}>
+                  <ArtworkImage
+                    image={project.cover}
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                  />
+                </Link>
+                <h3>{project.title}</h3>
+                <p>{project.subtitle}</p>
+                <Link href={`/work/${project.slug}`} prefetch={false}>
+                  {workArchiveContent.stillCta}
+                  <ArrowRight aria-hidden="true" size={16} strokeWidth={1.5} />
+                </Link>
+              </article>
+            ))}
+          </div>
+        </SectionContainer>
+      </section>
+      <ProjectContactCta />
     </main>
   );
 }

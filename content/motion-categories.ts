@@ -5,7 +5,8 @@ export const motionCategories = [
     kind: "motion",
     slug: "product-animation",
     title: "Product Animation",
-    description: "Selected product animation work.",
+    description:
+      "Product films and animated visual studies created to communicate form, function, material and visual identity through motion.",
     videos: [
       { title: "Product Animation Short", youtubeId: "3ECPPMq79T4" },
       { title: "Clothing Ad", youtubeId: "wvDYkauiQGY" },
@@ -20,7 +21,8 @@ export const motionCategories = [
     kind: "motion",
     slug: "environment",
     title: "Environment",
-    description: "Selected environment work.",
+    description:
+      "Digital environments and moving visual studies focused on atmosphere, scale, space and cinematic presentation.",
     videos: [
       { title: "Environment Short 1", youtubeId: "WJXiwL-TS3M" },
       { title: "Environment Video", youtubeId: "0dX5h1LmQto" },
@@ -34,7 +36,8 @@ export const motionCategories = [
     kind: "motion",
     slug: "cgi",
     title: "CGI",
-    description: "Selected CGI work.",
+    description:
+      "CGI advertisements and visual experiments combining digital objects, environments, effects and commercial storytelling.",
     videos: [
       { title: "Ad CGI", youtubeId: "ZuYhijAJkkU" },
       { title: "CGI Short", youtubeId: "RylcX8bW50Y" },
@@ -48,7 +51,8 @@ export const motionCategories = [
     kind: "motion",
     slug: "architectural-animation",
     title: "Architectural Animation",
-    description: "Selected architectural animation work.",
+    description:
+      "Animated architectural experiences that communicate space, structure, lighting and movement through built environments.",
     videos: [
       { title: "New Architectural Animation", youtubeId: "8ZvlSd-FlPg" },
       { title: "Architectural Animation", youtubeId: "HehREnVoj5U" },
@@ -60,7 +64,8 @@ export const motionCategories = [
     kind: "motion",
     slug: "anamorphic",
     title: "Anamorphic",
-    description: "Selected anamorphic work.",
+    description:
+      "Perspective-driven motion visuals designed to create depth, illusion and visual impact beyond the conventional frame.",
     videos: [
       { title: "Anamorphic Video 2", youtubeId: "vv0LO-S68HM" },
       { title: "Anamorphic Video", youtubeId: "wVL2QRKuRds" },
@@ -71,7 +76,8 @@ export const motionCategories = [
     kind: "motion",
     slug: "commercial",
     title: "Commercial",
-    description: "Selected commercial work.",
+    description:
+      "Commercial visual content combining cinematic presentation, CGI and purposeful motion.",
     videos: [{ title: "Commercial 1", youtubeId: "GpDcQhduvOo" }],
     accent: "black",
   },

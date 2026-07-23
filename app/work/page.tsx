@@ -1,20 +1,33 @@
 import type { Metadata } from "next";
-import { Archive } from "../components/archive";
+import { WorkArchive } from "@/components/work/work-archive";
+import { SectionContainer, SectionLabel } from "@/components/ui";
+import { workArchiveContent } from "@/content";
 
 export const metadata: Metadata = {
-  title: "Selected Work — Arman Shaikh",
-  description: "Explore selected 3D visuals, moving-image studies and digital work by Arman Shaikh.",
+  title: { absolute: "Selected Work — Arman Shaikh" },
+  description: workArchiveContent.introduction,
+  alternates: { canonical: "/work" },
 };
 
 export default function WorkPage() {
   return (
-    <main className="page-main section-light">
-      <header className="page-hero">
-        <p className="eyebrow">WORK / SELECTED ARCHIVE</p>
-        <h1 className="display">A COLLECTION OF<br />DIGITAL WORLDS.</h1>
-        <p>Selected 3D visuals, experiments and moving-image studies by Arman Shaikh.</p>
+    <main className="work-page">
+      <header className="route-hero work-archive-hero">
+        <SectionContainer>
+          <SectionLabel>{workArchiveContent.label}</SectionLabel>
+          <div className="route-hero-grid">
+            <h1>
+              {workArchiveContent.heading.map((line) => (
+                <span key={line}>{line}</span>
+              ))}
+            </h1>
+            <p>{workArchiveContent.introduction}</p>
+          </div>
+        </SectionContainer>
       </header>
-      <Archive />
+      <SectionContainer className="work-archive">
+        <WorkArchive />
+      </SectionContainer>
     </main>
   );
 }

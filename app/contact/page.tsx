@@ -1,15 +1,81 @@
 import type { Metadata } from "next";
-import { ContactForm } from "../components/contact-form";
-import { artstationUrl, email } from "../data";
+import { ExternalLink, SectionContainer, SectionLabel } from "@/components/ui";
+import { ContactForm } from "@/components/forms/contact-form";
+import {
+  contactContent,
+  contactDetails,
+  contactPageContent,
+} from "@/content";
 
-export const metadata: Metadata = { title: "Contact Arman Shaikh", description: "Contact Arman Shaikh for project enquiries, creative collaborations and portfolio-related communication." };
+export const metadata: Metadata = {
+  title: { absolute: "Contact Arman Shaikh" },
+  description: contactContent.introduction,
+  alternates: { canonical: "/contact" },
+};
 
 export default function ContactPage() {
   return (
-    <main className="contact-page section-dark">
-      <header className="page-hero"><p className="eyebrow">CONTACT / START A CONVERSATION</p><h1 className="display">TELL ME WHAT<br />YOU ARE<br />IMAGINING.</h1><p>Have a project, collaboration or visual idea in mind?<br /><br />Share a little about what you are creating and how Arman can be involved.</p></header>
-      <ContactForm />
-      <section className="contact-details"><div><span>EMAIL</span><a href={`mailto:${email}`}>{email} ↗</a></div><div><span>PHONE</span><a href="tel:+918788749294">+91 87887 49294 ↗</a></div><div><span>LOCATION</span><strong>Pune, Maharashtra</strong></div><div><span>ARTSTATION</span><a href={artstationUrl} target="_blank" rel="noreferrer">artstation.com/hod_arman ↗</a></div></section>
+    <main className="contact-route">
+      <header className="route-hero contact-route-hero">
+        <SectionContainer>
+          <SectionLabel>{contactPageContent.label}</SectionLabel>
+          <div className="route-hero-grid">
+            <h1>
+              {contactContent.heading.map((line) => (
+                <span key={line}>{line}</span>
+              ))}
+            </h1>
+            <p>{contactContent.introduction}</p>
+          </div>
+        </SectionContainer>
+      </header>
+
+      <section className="contact-route-body">
+        <SectionContainer className="contact-route-grid">
+          <aside aria-labelledby="contact-information-heading">
+            <h2 id="contact-information-heading">
+              {contactPageContent.informationLabel}
+            </h2>
+            <address>
+              <strong>{contactDetails.name}</strong>
+              <span>{contactDetails.title}</span>
+              <span>{contactDetails.location}</span>
+            </address>
+            <dl>
+              <div>
+                <dt>Email</dt>
+                <dd>
+                  <a href={`mailto:${contactDetails.email}`}>
+                    {contactDetails.email}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt>Phone</dt>
+                <dd>
+                  <a href={contactDetails.phoneHref}>
+                    {contactDetails.phoneDisplay}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt>ArtStation</dt>
+                <dd>
+                  <ExternalLink href={contactDetails.artstation}>
+                    View profile
+                  </ExternalLink>
+                </dd>
+              </div>
+            </dl>
+          </aside>
+          <div aria-labelledby="project-requirements-heading">
+            <h2 id="project-requirements-heading">
+              {contactPageContent.formLabel}
+            </h2>
+            <ContactForm />
+          </div>
+        </SectionContainer>
+      </section>
     </main>
   );
 }

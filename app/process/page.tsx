@@ -1,21 +1,118 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { ArtworkImage } from "@/components/home/artwork-image";
+import { ProjectContactCta } from "@/components/work/project-structure";
+import { SectionContainer, SectionLabel } from "@/components/ui";
+import {
+  processContent,
+  processStages,
+  software,
+  stillProjects,
+} from "@/content";
 
-export const metadata: Metadata = { title: "Process — Arman Shaikh", description: "The creative process behind selected 3D work by Arman Shaikh." };
-
-const stages = [
-  ["01", "Observe", "Collecting references, visual cues and the atmosphere that will guide the work."],
-  ["02", "Shape", "Turning an initial idea into form, scale, structure and composition."],
-  ["03", "Surface", "Developing the visual character through material, detail and texture."],
-  ["04", "Illuminate", "Using light, shadow and contrast to establish depth, focus and mood."],
-  ["05", "Refine", "Adjusting every element until the final frame feels clear, balanced and complete."],
-];
+export const metadata: Metadata = {
+  title: { absolute: "3D Production Process — Arman Shaikh" },
+  description: processContent.introduction,
+  alternates: { canonical: "/process" },
+};
 
 export default function ProcessPage() {
   return (
-    <main className="process-page section-light">
-      <header className="page-hero"><p className="eyebrow">PROCESS / FROM IDEA TO FRAME</p><h1 className="display">NOTHING APPEARS<br />FULLY FORMED.</h1><p>Each visual moves through a series of decisions—from the first idea to the final frame.</p></header>
-      <div className="process-full">{stages.map(([n,title,copy], index) => <section key={n}><span>{n} / 05</span><div className={`process-shape visual--${index + 1}`} aria-hidden="true" /><h2 className="display">{title.toUpperCase()}</h2><p>{copy}</p></section>)}</div>
-      <section className="editorial-statement section-dark"><p className="eyebrow">THE RESULT</p><h2 className="display">THE FINAL IMAGE<br />IS NOT ONE DECISION.<br />IT IS THE RESULT OF<br />HUNDREDS OF<br />SMALLER ONES.</h2></section>
+    <main className="process-route">
+      <header className="route-hero process-route-hero">
+        <SectionContainer>
+          <SectionLabel>{processContent.label}</SectionLabel>
+          <div className="route-hero-grid">
+            <h1>
+              {processContent.heading.map((line) => (
+                <span key={line}>{line}</span>
+              ))}
+            </h1>
+            <p>{processContent.introduction}</p>
+          </div>
+        </SectionContainer>
+      </header>
+
+      <section aria-labelledby="pipeline-overview-heading" className="process-overview">
+        <SectionContainer>
+          <h2 id="pipeline-overview-heading">
+            {processContent.overviewHeading.map((line) => (
+              <span key={line}>{line}</span>
+            ))}
+          </h2>
+          <p>{processContent.overviewCopy}</p>
+        </SectionContainer>
+      </section>
+
+      <div className="process-stages">
+        {processStages.map((stage) => (
+          <section aria-labelledby={`stage-${stage.index}`} key={stage.index}>
+            <SectionContainer className="process-stage-grid">
+              <p>{stage.index} / 07</p>
+              <div>
+                <h2 id={`stage-${stage.index}`}>{stage.title}</h2>
+                <p>{stage.description}</p>
+              </div>
+              <figure>
+                <ArtworkImage image={stage.image} sizes="50vw" />
+              </figure>
+            </SectionContainer>
+          </section>
+        ))}
+      </div>
+
+      <section aria-labelledby="process-related-heading" className="process-related">
+        <SectionContainer>
+          <SectionLabel>{processContent.relatedLabel}</SectionLabel>
+          <h2 id="process-related-heading">
+            {processContent.relatedHeading.map((line) => (
+              <span key={line}>{line}</span>
+            ))}
+          </h2>
+          <div>
+            {[stillProjects[0], stillProjects[1], stillProjects[2]].map(
+              (project) => (
+                <article key={project.slug}>
+                  <Link href={`/work/${project.slug}`} prefetch={false}>
+                    <ArtworkImage image={project.cover} sizes="33vw" />
+                  </Link>
+                  <h3>{project.title}</h3>
+                  <p>{project.category}</p>
+                  <Link href={`/work/${project.slug}`} prefetch={false}>
+                    {project.subtitle}
+                    <ArrowRight
+                      aria-hidden="true"
+                      size={16}
+                      strokeWidth={1.5}
+                    />
+                  </Link>
+                </article>
+              ),
+            )}
+          </div>
+        </SectionContainer>
+      </section>
+
+      <section aria-labelledby="process-software-heading" className="process-software">
+        <SectionContainer>
+          <SectionLabel>{processContent.softwareLabel}</SectionLabel>
+          <h2 id="process-software-heading">
+            {processContent.softwareHeading.map((line) => (
+              <span key={line}>{line}</span>
+            ))}
+          </h2>
+          <ol>
+            {software.map((tool, index) => (
+              <li key={tool}>
+                <span>0{index + 1}</span>
+                {tool}
+              </li>
+            ))}
+          </ol>
+        </SectionContainer>
+      </section>
+      <ProjectContactCta />
     </main>
   );
 }

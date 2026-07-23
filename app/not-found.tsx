@@ -1,5 +1,40 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { ArtworkImage } from "@/components/home/artwork-image";
+import { SectionContainer, SectionLabel } from "@/components/ui";
+import { notFoundContent } from "@/content";
+
+export const metadata: Metadata = {
+  title: { absolute: "Page Not Found — Arman Shaikh" },
+  description: notFoundContent.description,
+  robots: { index: false, follow: false },
+};
 
 export default function NotFound() {
-  return <main className="not-found section-dark"><p className="eyebrow">ERROR / 404</p><h1 className="display">THIS FRAME<br />DOES NOT<br />EXIST.</h1><p>The page may have moved, changed or disappeared beyond the edge of the composition.</p><div className="button-row"><Link className="button button-light" href="/">Return to the Index ↗</Link><Link className="button button-ghost" href="/work">Explore the Work ↗</Link></div></main>;
+  return (
+    <main className="not-found-route">
+      <SectionContainer className="not-found-grid">
+        <div>
+          <SectionLabel>{notFoundContent.label}</SectionLabel>
+          <h1>
+            {notFoundContent.heading.map((line) => (
+              <span key={line}>{line}</span>
+            ))}
+          </h1>
+          <p>{notFoundContent.description}</p>
+          <div className="not-found-actions">
+            <Link href="/">{notFoundContent.homeCta}</Link>
+            <Link href="/work">{notFoundContent.workCta}</Link>
+          </div>
+        </div>
+        <figure>
+          <ArtworkImage
+            image={notFoundContent.image}
+            preload
+            sizes="(max-width: 768px) 100vw, 50vw"
+          />
+        </figure>
+      </SectionContainer>
+    </main>
+  );
 }
